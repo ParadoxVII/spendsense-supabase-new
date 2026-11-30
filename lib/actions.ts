@@ -1,7 +1,22 @@
 "use server"
 
+import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { createClient } from "./supabase/server"
+
+// Base URL for links in auth emails: NEXT_PUBLIC_SITE_URL if set, otherwise
+// the site this request came in on (works on Vercel previews and localhost).
+async function getSiteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "")
+  }
+  const h = await headers()
+  const origin = h.get("origin")
+  if (origin) return origin
+  const host = h.get("x-forwarded-host") ?? h.get("host")
+  const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https")
+  return host ? `${proto}://${host}` : "http://localhost:3000"
+}
 
 // Update the signIn function to handle redirects properly
 export async function signIn(prevState: any, formData: FormData) {
@@ -95,8 +110,7 @@ export async function forgotPassword(prevState: any, formData: FormData) {
   const supabase = await createClient()
 
   try {
-    // Get the origin from headers for the redirect URL
-    const origin = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+    const origin = await getSiteUrl()
 
     const { error } = await supabase.auth.resetPasswordForEmail(
       email.toString(),
