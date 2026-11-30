@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button"
 import { ChevronRight, CreditCard, BarChart3, Globe, Upload } from "lucide-react"
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
-import DevBypassButton from "@/components/dev-bypass-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 export default async function WelcomePage() {
@@ -35,7 +34,6 @@ export default async function WelcomePage() {
               Sign In
             </Button>
           </Link>
-          <DevBypassButton />
         </div>
       </header>
 

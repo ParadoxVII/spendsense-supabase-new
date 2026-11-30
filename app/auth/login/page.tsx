@@ -1,7 +1,6 @@
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/server"
 import { redirect } from "next/navigation"
 import LoginForm from "@/components/login-form"
-import DevBypassButton from "@/components/dev-bypass-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 export default async function LoginPage() {
@@ -27,10 +26,8 @@ export default async function LoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-      {/* Dev Bypass Button */}
       <div className="flex items-center gap-4 absolute top-4 right-4">
         <ThemeToggle />
-        <DevBypassButton />
       </div>
 
       <LoginForm />

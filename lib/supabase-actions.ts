@@ -338,20 +338,3 @@ export async function deleteStatements(statementIds: string[]) {
   revalidatePath("/dashboard")
   return { success: true }
 }
-
-// Upload a file to Supabase Storage
-export async function uploadStatementFile(file: File, userId: string, bankId: string) {
-  const supabase = await createClient()
-
-  const fileExt = file.name.split(".").pop()
-  const fileName = `${userId}/${bankId}/${Date.now()}.${fileExt}`
-
-  const { data, error } = await supabase.storage.from("statements").upload(fileName, file)
-
-  if (error) {
-    console.error("Error uploading file:", error)
-    return { error: error.message }
-  }
-
-  return { filePath: data.path }
-}
