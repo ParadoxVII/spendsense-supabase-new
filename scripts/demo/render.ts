@@ -108,6 +108,16 @@ export async function renderChaseUk(statement: DemoStatement, opts: ChaseOptions
     y -= 28
   }
 
+  // Closing balance row, like the opening one.
+  if (y < bottomMargin()) {
+    page = doc.addPage(A4)
+    pages.push(page)
+    y = tableHeader(page, 800)
+  }
+  text(page, font, dmy(statement.periodEnd), 40, y)
+  text(page, font, "Closing balance", 110, y)
+  text(page, font, gbp(statement.closingBalance), 500, y)
+
   // Summary box at the bottom of page 1, drawn after its rows.
   const p1 = pages[0]
   let sy = 180

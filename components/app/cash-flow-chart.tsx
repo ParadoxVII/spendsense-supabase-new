@@ -112,7 +112,7 @@ export function CashFlowChart({ data, currency }: { data: CashFlowPoint[]; curre
                 content={(props) => <ChartTooltip {...(props as TooltipProps<number, string>)} currency={currency} />}
               />
               {SERIES.map((s) => (
-                <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} radius={[4, 4, 0, 0]} maxBarSize={24} />
+                <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false} />
               ))}
             </BarChart>
           </ResponsiveContainer>

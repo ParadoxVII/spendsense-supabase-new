@@ -62,7 +62,7 @@ function PreferencesForm({ homeCurrency, aiEnabled }: { homeCurrency: string; ai
           </NativeSelect>
           <p className="text-sm text-muted-foreground">
             Totals and charts are shown in this currency. Each transaction is converted at the European Central Bank rate for
-            its date; balances at today's rate.
+            its date; balances at today’s rate.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ function PreferencesForm({ homeCurrency, aiEnabled }: { homeCurrency: string; ai
           <span>
             <span className="block text-sm font-medium">Use AI with my API key</span>
             <span className="block text-sm text-muted-foreground">
-              Read statements SpendSense has no parser for, double-check statements whose totals don't add up, and sort
+              Read statements SpendSense has no parser for, double-check statements whose totals don’t add up, and sort
               transactions into categories.
             </span>
           </span>
@@ -116,18 +116,18 @@ function ApiKeyForm({ keyState, keyHint, encryptionConfigured }: { keyState: Pro
     <Panel title="Anthropic API key">
       <div className="space-y-4 text-sm">
         <p className="text-muted-foreground">
-          SpendSense's AI features run on your own key, so you pay Anthropic directly and only for what you use. Typical cost:
+          SpendSense’s AI features run on your own key, so you pay Anthropic directly and only for what you use. Typical cost:
           about 5–15 cents to read a statement from a bank SpendSense has no parser for (Claude Opus 5.5), and well under a
           cent to categorise a month of transactions (Claude Haiku 5.5). Chase UK and Amex UK statements are read without AI.
         </p>
 
         {!encryptionConfigured && (
           <Callout tone="warning">
-            Keys can't be saved on this server yet: the administrator needs to set <code>APP_ENCRYPTION_KEY</code>.
+            Keys can’t be saved on this server yet: the administrator needs to set <code>APP_ENCRYPTION_KEY</code>.
           </Callout>
         )}
         {keyState === "unreadable" && (
-          <Callout tone="warning">Your saved key can no longer be read (the server's encryption key changed). Please add it again.</Callout>
+          <Callout tone="warning">Your saved key can no longer be read (the server’s encryption key changed). Please add it again.</Callout>
         )}
 
         {keyState === "ok" && !replacing ? (
@@ -179,9 +179,9 @@ function ApiKeyForm({ keyState, keyHint, encryptionConfigured }: { keyState: Pro
         <div className="flex items-start gap-3 rounded-lg bg-muted/60 p-4">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
           <p className="text-muted-foreground">
-            Your key is encrypted (AES-256) before it's stored and is only ever used on our server, never sent to your browser.
-            When AI is used, the statement (or its transactions' descriptions, for categories) is sent to Anthropic for that one
-            request. Anthropic doesn't train on API data.
+            Your key is encrypted (AES-256) before it’s stored and is only ever used on our server, never sent to your browser.
+            When AI is used, the statement (or, for categories, its transaction descriptions) is sent to Anthropic for that one
+            request. Anthropic doesn’t train on API data.
           </p>
         </div>
       </div>

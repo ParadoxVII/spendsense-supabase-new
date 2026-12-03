@@ -154,7 +154,7 @@ function AccountCard({ account, statements, aiReady }: { account: AccountView; s
             <AlertDialogTitle>Delete {account.name}?</AlertDialogTitle>
             <AlertDialogDescription>
               This permanently deletes the account, its {statements.length} statement{statements.length === 1 ? "" : "s"} and{" "}
-              {account.transactionCount} transaction{account.transactionCount === 1 ? "" : "s"}. It can't be undone.
+              {account.transactionCount} transaction{account.transactionCount === 1 ? "" : "s"}. It can’t be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

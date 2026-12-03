@@ -54,6 +54,7 @@ Purchase | MXN 820.00 | FX rate £1 = MXN 24.8100
 25 Sep 2025Northwind Design Ltd - Salary
 Payment
 +£2,840.00£4,816.75
+30 Sep 2025Closing balance£4,816.75
 Chase is a registered trademark and trading name of J.P. Morgan Europe Limited.
 Alex's Spending statement
 01 September 2025 - 30 September 2025

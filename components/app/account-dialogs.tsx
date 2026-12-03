@@ -94,7 +94,7 @@ export function AddAccountDialog({
         <form onSubmit={submit} className="space-y-5">
           <DialogHeader>
             <DialogTitle>Add an account</DialogTitle>
-            <DialogDescription>Pick the bank whose statements you'll upload.</DialogDescription>
+            <DialogDescription>Pick the bank whose statements you’ll upload.</DialogDescription>
           </DialogHeader>
 
           <fieldset className="space-y-2">
@@ -120,7 +120,7 @@ export function AddAccountDialog({
                   <span className="block text-sm text-muted-foreground">{bank.description}</span>
                   {bank.id === "other" && !hasApiKey && (
                     <span className="mt-1 block text-xs text-[var(--status-warning)]">
-                      You'll need to add an API key in Settings before these statements can be read.
+                      You’ll need to add an API key in Settings before these statements can be read.
                     </span>
                   )}
                 </span>

@@ -219,3 +219,13 @@ create policy "Users can delete their own transactions" on public.transactions
 -- 5. Least privilege: nothing here is meant for signed-out visitors.
 -- ---------------------------------------------------------------------------
 revoke all on public.profiles, public.banks, public.statements, public.transactions from anon;
+
+-- ---------------------------------------------------------------------------
+-- 6. Health check: a query that reaches Postgres without touching user data.
+--    Called by /api/health (pinged by the keep-alive workflow) so a quiet
+--    free-tier project isn't paused for inactivity.
+-- ---------------------------------------------------------------------------
+create or replace function public.ping() returns boolean
+language sql stable set search_path = '' as $$ select true $$;
+revoke execute on function public.ping() from public;
+grant execute on function public.ping() to anon, authenticated;

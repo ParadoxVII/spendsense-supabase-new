@@ -91,7 +91,7 @@ export default function LoginForm() {
         <SubmitButton />
 
         <div className="text-center text-muted-foreground">
-          Don't have an account?{" "}
+          Don’t have an account?{" "}
           <Link href="/auth/sign-up" className=" font-medium text-primary hover:underline">
             Sign up
           </Link>

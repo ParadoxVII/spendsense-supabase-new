@@ -49,6 +49,7 @@ export const chaseUkParser: StatementParser = {
     const transactions: ParsedTransaction[] = []
     const warnings: string[] = []
     let openingBalance: number | undefined
+    let closingFromRow: number | undefined
     let lastBalance: number | undefined
     let rowMismatches = 0
     let pending: PendingRow | null = null
@@ -97,6 +98,13 @@ export const chaseUkParser: StatementParser = {
           continue
         }
 
+        const closingRow = rest.match(new RegExp(String.raw`^Closing balance\s*(${MONEY})$`))
+        if (closingRow) {
+          closingFromRow = parseAmount(closingRow[1]) ?? undefined
+          pending = null
+          continue
+        }
+
         if (pending) warnings.push(`Skipped an incomplete row dated ${pending.date}.`)
         pending = { date, lines: [] }
 
@@ -131,7 +139,10 @@ export const chaseUkParser: StatementParser = {
     const summaryOpening = text.match(new RegExp(String.raw`Opening balance\s*(${MONEY})`))
     const summaryClosing = text.match(new RegExp(String.raw`Closing balance\s*(${MONEY})`))
     openingBalance ??= summaryOpening ? parseAmount(summaryOpening[1]) ?? undefined : undefined
-    const closingBalance = summaryClosing ? parseAmount(summaryClosing[1]) ?? undefined : lastBalance
+    const closingBalance = summaryClosing ? (parseAmount(summaryClosing[1]) ?? undefined) : (closingFromRow ?? lastBalance)
+    if (closingFromRow !== undefined && lastBalance !== undefined && toCents(closingFromRow) !== toCents(lastBalance)) {
+      rowMismatches++
+    }
 
     let balanceCheck: CheckResult = "unavailable"
     if (openingBalance !== undefined && closingBalance !== undefined) {
