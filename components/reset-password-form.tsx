@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Loader2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
-import { resetPassword } from "@/lib/actions"
+import { resetPassword } from "@/lib/actions/auth"
 import Link from "next/link"
 
 function SubmitButton() {

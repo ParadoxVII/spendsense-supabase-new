@@ -2,7 +2,9 @@
 
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
-import { createClient } from "./supabase/server"
+import { createClient } from "@/lib/supabase/server"
+
+export type FormState = { error?: string; success?: string | boolean } | null
 
 // Base URL for links in auth emails: NEXT_PUBLIC_SITE_URL if set, otherwise
 // the site this request came in on (works on Vercel previews and localhost).
@@ -19,7 +21,7 @@ async function getSiteUrl() {
 }
 
 // Update the signIn function to handle redirects properly
-export async function signIn(prevState: any, formData: FormData) {
+export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
   // Check if formData is valid
   if (!formData) {
     return { error: "Form data is missing" }
@@ -53,38 +55,23 @@ export async function signIn(prevState: any, formData: FormData) {
   }
 }
 
-// Update the signUp function to handle potential null formData
-export async function signUp(prevState: any, formData: FormData) {
-  // Check if formData is valid
-  if (!formData) {
-    return { error: "Form data is missing" }
-  }
-
-  const email = formData.get("email")
-  const password = formData.get("password")
-
-  // Validate required fields
-  if (!email || !password) {
-    return { error: "Email and password are required" }
-  }
+export async function signUp(_prev: FormState, formData: FormData): Promise<FormState> {
+  const email = formData.get("email")?.toString().trim()
+  const password = formData.get("password")?.toString()
+  if (!email || !password) return { error: "Email and password are required" }
+  if (password.length < 8) return { error: "Use at least 8 characters for your password" }
 
   const supabase = await createClient()
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: `${await getSiteUrl()}/dashboard` },
+  })
+  if (error) return { error: error.message }
 
-  try {
-    const { error } = await supabase.auth.signUp({
-      email: email.toString(),
-      password: password.toString(),
-    })
-
-    if (error) {
-      return { error: error.message }
-    }
-
-    return { success: "Check your email to confirm your account." }
-  } catch (error) {
-    console.error("Sign up error:", error)
-    return { error: "An unexpected error occurred. Please try again." }
-  }
+  // With email confirmation off, Supabase signs the user straight in.
+  if (data.session) redirect("/dashboard")
+  return { success: "Check your email to confirm your account, then sign in." }
 }
 
 export async function signOut() {
@@ -94,7 +81,7 @@ export async function signOut() {
   redirect("/auth/login")
 }
 
-export async function forgotPassword(prevState: any, formData: FormData) {
+export async function forgotPassword(_prev: FormState, formData: FormData): Promise<FormState> {
   // Check if formData is valid
   if (!formData) {
     return { error: "Form data is missing" }
@@ -130,7 +117,7 @@ export async function forgotPassword(prevState: any, formData: FormData) {
   }
 }
 
-export async function resetPassword(prevState: any, formData: FormData) {
+export async function resetPassword(_prev: FormState, formData: FormData): Promise<FormState> {
   // Check if formData is valid
   if (!formData) {
     return { error: "Form data is missing" }
@@ -150,8 +137,8 @@ export async function resetPassword(prevState: any, formData: FormData) {
   }
 
   // Validate password length
-  if (password.toString().length < 6) {
-    return { error: "Password must be at least 6 characters long" }
+  if (password.toString().length < 8) {
+    return { error: "Use at least 8 characters for your password" }
   }
 
   const supabase = await createClient()
