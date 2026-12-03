@@ -148,7 +148,7 @@ export async function processStatement(
   return { status, parser: result.parser, inserted, duplicates, message: warnings[0] ?? null }
 }
 
-async function insertTransactions(
+export async function insertTransactions(
   supabase: Db,
   args: { userId: string; bankId: string; statementId: string; currency: string; transactions: ParsedTransaction[] },
 ): Promise<{ inserted: number; duplicates: number }> {
