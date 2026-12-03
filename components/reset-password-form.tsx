@@ -17,7 +17,7 @@ function SubmitButton() {
         <Button
             type="submit"
             disabled={pending}
-            className="w-full bg-[#2b725e] hover:bg-[#235e4c] text-white py-6 text-lg font-medium rounded-lg h-[60px]"
+            className="w-full h-11 text-base font-medium"
         >
             {pending ? (
                 <>
@@ -45,20 +45,20 @@ export default function ResetPasswordForm() {
     return (
         <div className="w-full max-w-md ">
             <div className="space-y-2 text-center">
-                <h1 className="text-4xl font-semibold tracking-tight">Reset Password</h1>
-                <p className="text-lg text-gray-400">Enter your new password</p>
+                <h1 className="text-3xl font-semibold tracking-tight">Reset Password</h1>
+                <p className="text-lg text-muted-foreground">Enter your new password</p>
             </div>
 
             <form action={formAction} className="space-y-8">
                 {state?.error && (
-                    <div className="bg-red-500/10 border border-red-500/50 text-red-700 px-4 py-3 rounded">
+                    <div className="bg-red-500/10 border border-red-500/50 text-destructive px-4 py-3 rounded">
                         {state.error}
                     </div>
                 )}
 
                 <div className="space-y-4">
                     <div className="space-y-2">
-                        <label htmlFor="password" className="block text-sm font-medium text-gray-300">
+                        <label htmlFor="password" className="block text-sm font-medium">
                             New Password
                         </label>
                         <Input
@@ -67,11 +67,10 @@ export default function ResetPasswordForm() {
                             type="password"
                             required
                             minLength={6}
-                            className="bg-[#1c1c1c] border-gray-800 text-white"
                         />
                     </div>
                     <div className="space-y-2">
-                        <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-300">
+                        <label htmlFor="confirmPassword" className="block text-sm font-medium">
                             Confirm New Password
                         </label>
                         <Input
@@ -80,7 +79,6 @@ export default function ResetPasswordForm() {
                             type="password"
                             required
                             minLength={6}
-                            className="bg-[#1c1c1c] border-gray-800 text-white"
                         />
                     </div>
                 </div>
@@ -88,7 +86,7 @@ export default function ResetPasswordForm() {
                 <SubmitButton />
             </form>
             <div className="space-y-4 my-6 justify-self-start self-start max-w-md w-full">
-                <Link href="/auth/forgot-password" className="text-sm text-gray-400 hover:underline">
+                <Link href="/auth/forgot-password" className="text-sm text-muted-foreground hover:underline">
                     Having trouble? Send a password reset email again
                 </Link>
                 <br />

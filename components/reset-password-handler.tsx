@@ -102,13 +102,13 @@ export default function ResetPasswordHandler() {
             <div className="flex min-h-screen flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
                 <div className="w-full max-w-md space-y-8">
                     <div className="space-y-2 text-center">
-                        <h1 className="text-4xl font-semibold tracking-tight text-red-600">Reset Link Error</h1>
-                        <p className="text-lg text-gray-400">{error}</p>
+                        <h1 className="text-3xl font-semibold tracking-tight text-red-600">Reset Link Error</h1>
+                        <p className="text-lg text-muted-foreground">{error}</p>
                     </div>
                     <div className="text-center">
                         <button
                             onClick={() => router.push('/auth/forgot-password')}
-                            className="text-[#2b725e] hover:text-[#235e4c] underline"
+                            className="text-primary underline underline-offset-4"
                         >
                             Request a new reset link
                         </button>

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server"
 import type { Database } from "@/lib/database.types"
 
 // Pages that need a signed-in user.
-const PROTECTED = ["/dashboard", "/settings"]
+const PROTECTED = ["/dashboard"]
 // Pages a signed-in user has no reason to see.
 const SIGNED_OUT_ONLY = ["/auth/login", "/auth/sign-up", "/auth/forgot-password"]
 

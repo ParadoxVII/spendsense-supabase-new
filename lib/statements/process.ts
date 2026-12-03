@@ -216,14 +216,23 @@ export async function rebuildAccountTransactions(supabase: Db, bankId: string): 
     .order("period_start", { ascending: true, nullsFirst: false })
   for (const s of statements ?? []) {
     if (!Array.isArray(s.parsed)) continue
-    const { duplicates } = await insertTransactions(supabase, {
+    const parsed = s.parsed as unknown as ParsedTransaction[]
+    await insertTransactions(supabase, {
       userId: bank.user_id,
       bankId,
       statementId: s.id,
       currency: bank.currency,
-      transactions: s.parsed as unknown as ParsedTransaction[],
+      transactions: parsed,
     })
-    await supabase.from("statements").update({ duplicate_count: duplicates }).eq("id", s.id)
+    // "Already imported" = in this statement but stored from another one.
+    const { count: owned } = await supabase
+      .from("transactions")
+      .select("id", { count: "exact", head: true })
+      .eq("statement_id", s.id)
+    await supabase
+      .from("statements")
+      .update({ duplicate_count: Math.max(0, parsed.length - (owned ?? 0)) })
+      .eq("id", s.id)
   }
 }
 

@@ -4,67 +4,66 @@
 
 @layer base {
   :root {
-    /* Light theme colors */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-
+    --background: 60 9% 97%;
+    --foreground: 60 3% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-
+    --card-foreground: 60 3% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover-foreground: 60 3% 8%;
+    /* Brand green #2b725e */
+    --primary: 163 45% 31%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 60 5% 93%;
+    --secondary-foreground: 60 3% 12%;
+    --muted: 60 5% 94%;
+    --muted-foreground: 45 3% 33%;
+    --accent: 60 5% 93%;
+    --accent-foreground: 60 3% 12%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 5% 88%;
+    --input: 60 5% 84%;
+    --ring: 163 45% 31%;
+    --radius: 0.6rem;
 
-    --primary: 160 84% 39%;
-    --primary-foreground: 355.7 100% 97.3%;
-
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-
-    --accent: 160 84% 39%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 160 84% 39%;
-
-    --radius: 0.5rem;
+    /* Charts (validated palette, see AGENTS.md): income = blue, spending = orange */
+    --chart-surface: #fcfcfb;
+    --chart-grid: #e7e6e2;
+    --series-income: #2a78d6;
+    --series-spending: #eb6834;
+    --status-good: #0b8a0b;
+    --status-warning: #b77600;
+    --status-critical: #d03b3b;
   }
 
   .dark {
-    /* Dark theme colors */
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 60 2% 7%;
+    --foreground: 48 10% 93%;
+    --card: 60 2% 10%;
+    --card-foreground: 48 10% 93%;
+    --popover: 60 2% 10%;
+    --popover-foreground: 48 10% 93%;
+    --primary: 163 42% 46%;
+    --primary-foreground: 60 2% 7%;
+    --secondary: 60 2% 16%;
+    --secondary-foreground: 48 10% 93%;
+    --muted: 60 2% 15%;
+    --muted-foreground: 52 6% 72%;
+    --accent: 60 2% 16%;
+    --accent-foreground: 48 10% 93%;
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 2% 20%;
+    --input: 60 2% 24%;
+    --ring: 163 42% 46%;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 160 84% 39%;
-    --primary-foreground: 355.7 100% 97.3%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 160 84% 39%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 160 84% 39%;
+    --chart-surface: #1a1a19;
+    --chart-grid: #2c2c2a;
+    --series-income: #3987e5;
+    --series-spending: #d95926;
+    --status-good: #0ca30c;
+    --status-warning: #fab219;
+    --status-critical: #e66767;
   }
 }
 
@@ -73,6 +72,10 @@
     @apply border-border;
   }
   body {
-    @apply bg-white dark:bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "tnum" 0;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
