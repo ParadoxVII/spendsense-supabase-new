@@ -53,11 +53,37 @@ export async function processStatement(
 
   let result: ParseResult | null = null
   const parser = text ? pickParser(text, definition.parserId) : undefined
+  // A statement for a quiet period can legitimately be empty; trust that only
+  // when the statement itself confirms it (stated count or balances agree).
+  let confirmedEmpty = false
   if (parser) {
     result = parser.parse(text)
     if (result.transactions.length === 0) {
-      warnings.push("No transactions were found in this file.")
+      confirmedEmpty = result.countCheck === "passed" || result.balanceCheck === "passed"
+      if (!confirmedEmpty) warnings.push("No transactions were found in this file.")
     }
+  }
+
+  if (result && confirmedEmpty) {
+    await supabase.from("transactions").delete().eq("statement_id", statementId)
+    await supabase
+      .from("statements")
+      .update({
+        status: "parsed",
+        parser: result.parser,
+        error: null,
+        period_start: result.periodStart ?? null,
+        period_end: result.periodEnd ?? null,
+        opening_balance: result.openingBalance ?? null,
+        closing_balance: result.closingBalance ?? null,
+        balance_check: result.balanceCheck,
+        transaction_count: 0,
+        duplicate_count: 0,
+        parsed: [] as Json,
+        processed_at: new Date().toISOString(),
+      })
+      .eq("id", statementId)
+    return { status: "parsed", parser: result.parser, inserted: 0, duplicates: 0, message: "No transactions in this period." }
   }
 
   const deterministicIsGood = result && result.transactions.length > 0 && !hasFailedCheck(result)
