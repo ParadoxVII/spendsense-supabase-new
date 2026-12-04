@@ -4,8 +4,23 @@ on:
   push:
     branches:
       - main
-  # Allows you to run this workflow manually from the Actions tab
+    paths:
+      - "supabase/migrations/**"
+      - ".github/workflows/deploy-supabase.yml"
+  # Run by hand from the Actions tab: pick a branch, optionally as a dry run.
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: list the migrations that would be applied, change nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-supabase
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -20,14 +35,21 @@ jobs:
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned: CLI v3 rejects this repo's config.toml (v2 format). Bump
+          # together with `supabase/config.toml` and local CLI.
+          version: 2.67.1
 
       # 3. Link project and Push migrations
       # We use 'link' first to force the IPv4 connection and bypass the network error
       - name: Link and Push to Supabase
         run: |
           supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_ID }} --password ${{ secrets.SUPABASE_DB_PASSWORD }}
-          supabase db push
+          if [ "$DRY_RUN" = "true" ]; then
+            supabase db push --dry-run
+          else
+            supabase db push
+          fi
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
