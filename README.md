@@ -95,6 +95,7 @@ All demo data is synthetic (`scripts/demo/data.ts`). The demo PDFs in `demo/pdfs
 | `NEXT_PUBLIC_SUPABASE_URL` | yes | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Supabase anon (public) key |
 | `APP_ENCRYPTION_KEY` | for AI | 32 bytes, base64 (`openssl rand -base64 32`). Encrypts users' API keys. Changing it makes saved keys unreadable; users are asked to re-enter them. |
+| `CRON_SECRET` | in production | Random string (`openssl rand -hex 32`) that `/api/health` requires. Set the same value in Vercel and as a GitHub Actions secret. |
 | `NEXT_PUBLIC_SITE_URL` | no | Base URL for auth email links. Defaults to the URL the request came in on. |
 
 ## Deployment
@@ -105,8 +106,10 @@ All demo data is synthetic (`scripts/demo/data.ts`). The demo PDFs in `demo/pdfs
   `SUPABASE_DB_PASSWORD`.
 - **Supabase Auth → URL Configuration**: Site URL = the Vercel URL; add `https://<vercel-domain>/**` to Redirect URLs, or
   password-reset links fall back to the home page.
-- **Keep-alive**: `.github/workflows/keep-alive.yml` pings `/api/health` twice a week so the free-tier project isn't paused.
-  Set the `APP_URL` repository variable if the domain changes.
+- **Keep-alive**: Supabase pauses free-tier projects that don't get a few database requests a day. `/api/health` writes a
+  heartbeat row, and is called every 6 hours by `.github/workflows/keep-alive.yml` and every 4 hours by the schedule in
+  `vercel.json`. Both send `CRON_SECRET`; other requests get a 401. The `heartbeats` table shows the last month. Set the
+  `APP_URL` repository variable if the domain changes.
 - **CI**: `.github/workflows/ci.yml` runs typecheck, lint, tests and a build on every PR.
 
 ## Troubleshooting

@@ -41,7 +41,7 @@ statement except the deliberate showcase cases must come out `parsed`.
   Write migrations to be idempotent (`if not exists`, `drop ... if exists`), because the hosted DB has drifted before.
 - **Every table has RLS** with `auth.uid()` policies, and `anon` has no table privileges. New tables need the same.
   Security-definer functions must `set search_path = ''` and revoke execute from `anon` and `authenticated` unless they're meant
-  to be public (like `ping()`).
+  to be public (like `heartbeat()`).
 - **Users' Anthropic keys never reach the browser or logs.** They're only decrypted in `getAiSettings()` and used in
   `lib/parsing/ai.ts`. Anything importing them must be `server-only`.
 - **AI never runs on a page view**, only on an upload or an explicit user action ("Parse again", "Categorise"), so browsing
