@@ -5,15 +5,20 @@ import type { Database } from "@/lib/database.types"
 export const dynamic = "force-dynamic"
 
 /**
- * Liveness check that runs a trivial query in Postgres (public.ping()),
+ * Liveness check that writes and reads a row in Postgres (public.heartbeat()),
  * which is what keeps a free-tier Supabase project from being paused for
- * inactivity. Pinged by .github/workflows/keep-alive.yml. No user data.
+ * inactivity. Called several times a day by .github/workflows/keep-alive.yml
+ * and by the Vercel schedule in vercel.json. No user data.
  */
 export async function GET() {
   const supabase = createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     auth: { persistSession: false, autoRefreshToken: false },
   })
-  const { data, error } = await supabase.rpc("ping")
-  const ok = !error && data === true
-  return NextResponse.json({ ok }, { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } })
+  const { data: beatsToday, error } = await supabase.rpc("heartbeat")
+  if (error) console.error("Health check: heartbeat failed:", error.message)
+  const ok = !error && beatsToday > 0
+  return NextResponse.json(ok ? { ok, beatsToday } : { ok }, {
+    status: ok ? 200 : 503,
+    headers: { "cache-control": "no-store" },
+  })
 }

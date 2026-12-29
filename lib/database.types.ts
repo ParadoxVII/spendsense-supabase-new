@@ -42,6 +42,24 @@ export type Database = {
         }
         Relationships: []
       }
+      heartbeats: {
+        Row: {
+          beats: number
+          day: string
+          last_beat_at: string
+        }
+        Insert: {
+          beats?: number
+          day: string
+          last_beat_at?: string
+        }
+        Update: {
+          beats?: number
+          day?: string
+          last_beat_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           ai_enabled: boolean
@@ -214,7 +232,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      ping: { Args: never; Returns: boolean }
+      heartbeat: { Args: never; Returns: number }
     }
     Enums: {
       [_ in never]: never

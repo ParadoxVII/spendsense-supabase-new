@@ -105,8 +105,9 @@ All demo data is synthetic (`scripts/demo/data.ts`). The demo PDFs in `demo/pdfs
   `SUPABASE_DB_PASSWORD`.
 - **Supabase Auth → URL Configuration**: Site URL = the Vercel URL; add `https://<vercel-domain>/**` to Redirect URLs, or
   password-reset links fall back to the home page.
-- **Keep-alive**: `.github/workflows/keep-alive.yml` pings `/api/health` twice a week so the free-tier project isn't paused.
-  Set the `APP_URL` repository variable if the domain changes.
+- **Keep-alive**: Supabase pauses free-tier projects that don't get a few database requests a day. `/api/health` writes a
+  heartbeat row, and is called every 6 hours by `.github/workflows/keep-alive.yml` and every 4 hours by the schedule in
+  `vercel.json`. The `heartbeats` table shows the last month. Set the `APP_URL` repository variable if the domain changes.
 - **CI**: `.github/workflows/ci.yml` runs typecheck, lint, tests and a build on every PR.
 
 ## Troubleshooting
