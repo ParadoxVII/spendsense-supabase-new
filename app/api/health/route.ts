@@ -9,8 +9,16 @@ export const dynamic = "force-dynamic"
  * which is what keeps a free-tier Supabase project from being paused for
  * inactivity. Called several times a day by .github/workflows/keep-alive.yml
  * and by the Vercel schedule in vercel.json. No user data.
+ *
+ * Both callers send CRON_SECRET as a bearer token (Vercel does so by itself).
+ * Anyone else is turned away before the database is touched.
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const secret = process.env.CRON_SECRET
+  if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
+    return NextResponse.json({ ok: false }, { status: 401, headers: { "cache-control": "no-store" } })
+  }
+
   const supabase = createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     auth: { persistSession: false, autoRefreshToken: false },
   })

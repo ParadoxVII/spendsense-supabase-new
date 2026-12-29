@@ -17,9 +17,10 @@ create table if not exists public.heartbeats (
 alter table public.heartbeats enable row level security;
 revoke all on public.heartbeats from public, anon, authenticated;
 
--- Records a beat and returns how many there have been today (UTC). Callable
--- while signed out, so it takes no input, and the table can't grow past a
--- month of rows however often it's called.
+-- Records a beat and returns how many there have been today (UTC). The app
+-- calls it with the anon key, which is public, so anyone can call it directly.
+-- To keep that harmless it takes no input, writes at most once every 10
+-- seconds, and never keeps more than a month of rows.
 create or replace function public.heartbeat() returns integer
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -30,7 +31,13 @@ begin
 
   insert into public.heartbeats as h (day) values (today)
   on conflict (day) do update set beats = h.beats + 1, last_beat_at = now()
+    where h.last_beat_at < now() - interval '10 seconds'
   returning h.beats into beats_today;
+
+  -- Too soon after the last beat: nothing written, so report the current count.
+  if beats_today is null then
+    select h.beats into beats_today from public.heartbeats as h where h.day = today;
+  end if;
 
   return beats_today;
 end;
